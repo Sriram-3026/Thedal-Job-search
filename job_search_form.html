@@ -1,0 +1,402 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Job Search Portal</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+                padding: 20px;
+            }
+            .container {
+                max-width: 600px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                overflow: hidden;
+            }
+            .header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 40px 20px;
+                text-align: center;
+            }
+            .header h1 {
+                font-size: 2.2em;
+                margin-bottom: 10px;
+            }
+            .header p {
+                font-size: 1em;
+                opacity: 0.95;
+            }
+            .form-container {
+                padding: 40px;
+            }
+            .form-group {
+                margin-bottom: 25px;
+                position: relative;
+            }
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                color: #333;
+                font-weight: 600;
+                font-size: 0.95em;
+            }
+            .input-wrapper {
+                position: relative;
+            }
+            .form-group input[type="text"],
+            .form-group input[type="file"] {
+                width: 100%;
+                padding: 12px;
+                border: 2px solid #e0e0e0;
+                border-radius: 8px;
+                font-size: 1em;
+                transition: border-color 0.3s;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+            .form-group input[type="text"]:focus,
+            .form-group input[type="file"]:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+            .form-group input[type="file"]::file-selector-button {
+                background: #667eea;
+                color: white;
+                padding: 8px 16px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-weight: 600;
+                margin-right: 10px;
+            }
+            .form-group input[type="file"]::file-selector-button:hover {
+                background: #764ba2;
+            }
+            .suggestions-list {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                border: 1px solid #e0e0e0;
+                border-top: none;
+                border-radius: 0 0 8px 8px;
+                max-height: 200px;
+                overflow-y: auto;
+                z-index: 1000;
+                display: none;
+            }
+            .suggestions-list.active {
+                display: block;
+            }
+            .suggestion-item {
+                padding: 12px;
+                cursor: pointer;
+                border-bottom: 1px solid #f0f0f0;
+                transition: background 0.2s;
+            }
+            .suggestion-item:hover {
+                background: #f8f9fa;
+                color: #667eea;
+            }
+            .suggestion-item.selected {
+                background: #667eea;
+                color: white;
+            }
+            .suggestion-item:last-child {
+                border-bottom: none;
+            }
+            .info-text {
+                color: #666;
+                font-size: 0.85em;
+                margin-top: 5px;
+            }
+            .search-btn {
+                width: 100%;
+                padding: 15px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 1.05em;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s;
+                margin-top: 15px;
+            }
+            .search-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            }
+            .search-btn:active {
+                transform: translateY(0);
+            }
+            .search-btn:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+            .loading {
+                text-align: center;
+                padding: 20px;
+                display: none;
+            }
+            .loading.active {
+                display: block;
+            }
+            .spinner {
+                border: 4px solid #f3f3f3;
+                border-top: 4px solid #667eea;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                animation: spin 1s linear infinite;
+                margin: 0 auto 15px;
+            }
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            .footer {
+                background: #f8f9fa;
+                padding: 15px;
+                text-align: center;
+                color: #666;
+                font-size: 0.85em;
+                border-top: 1px solid #e0e0e0;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>🔍 Job Search Portal</h1>
+                <p>Find your dream job with smart filters</p>
+            </div>
+            <form class="form-container" id="searchForm" onsubmit="handleSearch(event)">
+                <div class="form-group">
+                    <label for="jobtitle">📌 Job Title/Role</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="jobtitle" name="jobtitle" placeholder="e.g., Data Analyst, Software Engineer, etc." required autocomplete="off" oninput="showSuggestions('job')">
+                        <div class="suggestions-list" id="jobSuggestions"></div>
+                    </div>
+                    <div class="info-text">Start typing to see suggestions • Use ↑↓ keys to navigate • Press Enter to select</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">📍 Location</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="location" name="location" placeholder="e.g., Chennai, Bangalore, India" required autocomplete="off" oninput="showSuggestions('location')">
+                        <div class="suggestions-list" id="locationSuggestions"></div>
+                    </div>
+                    <div class="info-text">Start typing to see suggestions • Use ↑↓ keys to navigate • Press Enter to select</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="resume">📄 Resume (Optional)</label>
+                    <input type="file" id="resume" name="resume" accept=".txt,.pdf,.docx,.doc" onchange="handleFileUpload(event)">
+                    <div class="info-text" id="fileInfo">Supported: TXT, PDF, DOCX, DOC files</div>
+                </div>
+
+                <button type="submit" class="search-btn" id="searchBtn">🚀 Search Jobs</button>
+            </form>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>⏳ Searching for jobs...</p>
+                <p style="font-size: 0.9em; margin-top: 10px; color: #666;">This may take a moment...</p>
+            </div>
+
+            <div class="footer">
+                <p>✨ Searches across LinkedIn, Indeed, Naukri, and more...</p>
+                <p style="margin-top: 5px; font-size: 0.8em;">💡 Upload your resume to auto-match your skills!</p>
+            </div>
+        </div>
+
+        <script>
+            const jobRoles = [
+                "Data Analyst", "Software Engineer", "Python Developer", "Java Developer",
+                "Frontend Developer", "Backend Developer", "Full Stack Developer", "DevOps Engineer",
+                "Machine Learning Engineer", "Data Scientist", "Business Analyst", "Product Manager",
+                "UI/UX Designer", "Database Administrator", "System Administrator", "QA Engineer",
+                "Mobile Developer", "Cloud Engineer", "Security Engineer", "Network Engineer"
+            ];
+
+            const locations = [
+                "Chennai", "Bangalore", "Hyderabad", "Mumbai", "Delhi", "Pune", "Kolkata", "Ahmedabad",
+                "Jaipur", "Lucknow", "Indore", "Chandigarh", "Surat", "Bhopal", "Noida",
+                "Gurgaon", "Remote", "India", "USA", "UK", "Canada", "Australia"
+            ];
+
+            let selectedFile = null;
+            let currentSelectedIndex = -1;
+            let currentSuggestionsList = null;
+
+            function showSuggestions(type) {
+                const input = type === 'job' ? document.getElementById('jobtitle') : document.getElementById('location');
+                const suggestionsList = type === 'job' ? document.getElementById('jobSuggestions') : document.getElementById('locationSuggestions');
+                const data = type === 'job' ? jobRoles : locations;
+
+                const value = input.value.toLowerCase().trim();
+                const filtered = data.filter(item => item.toLowerCase().includes(value) && value.length > 0);
+
+                suggestionsList.innerHTML = '';
+                currentSelectedIndex = -1;
+
+                if (filtered.length > 0) {
+                    filtered.forEach((item, index) => {
+                        const div = document.createElement('div');
+                        div.className = 'suggestion-item';
+                        div.textContent = item;
+                        div.dataset.index = index;
+                        div.onclick = () => {
+                            input.value = item;
+                            suggestionsList.classList.remove('active');
+                        };
+                        suggestionsList.appendChild(div);
+                    });
+                    suggestionsList.classList.add('active');
+                    currentSuggestionsList = suggestionsList;
+                } else {
+                    suggestionsList.classList.remove('active');
+                }
+            }
+
+            function handleKeyNavigation(e, type) {
+                const suggestionsList = type === 'job' ? document.getElementById('jobSuggestions') : document.getElementById('locationSuggestions');
+                const input = type === 'job' ? document.getElementById('jobtitle') : document.getElementById('location');
+                
+                if (!suggestionsList.classList.contains('active')) {
+                    return;
+                }
+
+                const items = suggestionsList.querySelectorAll('.suggestion-item');
+                
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    currentSelectedIndex = (currentSelectedIndex + 1) % items.length;
+                    updateSelection(items);
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    currentSelectedIndex = currentSelectedIndex <= 0 ? items.length - 1 : currentSelectedIndex - 1;
+                    updateSelection(items);
+                } else if (e.key === 'Enter' && currentSelectedIndex >= 0) {
+                    e.preventDefault();
+                    const selectedItem = items[currentSelectedIndex];
+                    input.value = selectedItem.textContent;
+                    suggestionsList.classList.remove('active');
+                    currentSelectedIndex = -1;
+                }
+            }
+
+            function updateSelection(items) {
+                items.forEach((item, index) => {
+                    if (index === currentSelectedIndex) {
+                        item.classList.add('selected');
+                        item.scrollIntoView({ block: 'nearest' });
+                    } else {
+                        item.classList.remove('selected');
+                    }
+                });
+            }
+
+            function handleFileUpload(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const validFormats = ['text/plain', 'application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword'];
+                    if (validFormats.includes(file.type) || file.name.endsWith('.txt') || file.name.endsWith('.pdf') || file.name.endsWith('.docx') || file.name.endsWith('.doc')) {
+                        selectedFile = file;
+                        document.getElementById('fileInfo').textContent = '✅ ' + file.name;
+                    } else {
+                        alert('Please upload a valid file format (TXT, PDF, DOCX, DOC)');
+                        event.target.value = '';
+                        selectedFile = null;
+                    }
+                }
+            }
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.matches('input[type="text"]')) {
+                    document.getElementById('jobSuggestions').classList.remove('active');
+                    document.getElementById('locationSuggestions').classList.remove('active');
+                    currentSelectedIndex = -1;
+                }
+            });
+
+            // Add keyboard event listeners to inputs
+            document.getElementById('jobtitle').addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || (e.key === 'Enter' && currentSelectedIndex >= 0)) {
+                    handleKeyNavigation(e, 'job');
+                }
+            });
+
+            document.getElementById('location').addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || (e.key === 'Enter' && currentSelectedIndex >= 0)) {
+                    handleKeyNavigation(e, 'location');
+                }
+            });
+
+            function handleSearch(e) {
+                e.preventDefault();
+                
+                const jobTitle = document.getElementById('jobtitle').value.trim();
+                const location = document.getElementById('location').value.trim();
+
+                if (!jobTitle || !location) {
+                    alert('Please fill in Job Title and Location');
+                    return false;
+                }
+
+                // Save search data to config file
+                const searchData = {
+                    jobTitle: jobTitle,
+                    location: location,
+                    resumePath: selectedFile ? selectedFile.name : ''
+                };
+
+                // Save to localStorage and create config file
+                localStorage.setItem('jobSearchData', JSON.stringify(searchData));
+
+                // Show loading state
+                document.getElementById('searchForm').style.display = 'none';
+                document.getElementById('loading').classList.add('active');
+
+                // Create a simple indicator file
+                const configData = JSON.stringify(searchData);
+                
+                // Since we can't directly write files from browser, we'll use a fetch request
+                // or just save to localStorage and let Python check for it
+                
+                // For now, log to console
+                console.log('Search data saved:', searchData);
+
+                // Simulate waiting and then trigger Python to check
+                setTimeout(() => {
+                    // Create a config file using localStorage
+                    const blob = new Blob([configData], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'search_config.json';
+                    // Don't actually download, just keep in memory
+                    console.log('Ready for Python to process');
+                }, 100);
+
+                return false;
+            }
+        </script>
+    </body>
+    </html>
+    

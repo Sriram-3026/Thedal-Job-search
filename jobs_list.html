@@ -1,0 +1,173 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Job Search Results</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+                padding: 20px;
+            }
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                overflow: hidden;
+            }
+            .header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 40px 20px;
+                text-align: center;
+            }
+            .header h1 {
+                font-size: 2.5em;
+                margin-bottom: 10px;
+            }
+            .header p {
+                font-size: 1.1em;
+                opacity: 0.95;
+                margin-bottom: 20px;
+            }
+            .search-info {
+                background: rgba(255,255,255,0.2);
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: 15px;
+            }
+            .search-info h3 {
+                margin-bottom: 10px;
+                font-size: 0.95em;
+            }
+            .info-row {
+                display: inline-block;
+                margin-right: 20px;
+                font-size: 0.9em;
+            }
+            .job-count {
+                background: rgba(255,255,255,0.3);
+                display: inline-block;
+                padding: 10px 20px;
+                border-radius: 20px;
+                margin-top: 15px;
+                font-weight: bold;
+                font-size: 1.1em;
+            }
+            .jobs-container {
+                padding: 30px;
+            }
+            .job-card {
+                background: #f8f9fa;
+                border-left: 4px solid #667eea;
+                padding: 20px;
+                margin-bottom: 20px;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+            }
+            .job-card:hover {
+                box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+                transform: translateX(5px);
+            }
+            .job-card h3 {
+                color: #667eea;
+                margin-bottom: 8px;
+                font-size: 1.2em;
+            }
+            .job-source {
+                display: inline-block;
+                background: #667eea;
+                color: white;
+                padding: 4px 12px;
+                border-radius: 4px;
+                font-size: 0.85em;
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+            .job-text {
+                color: #666;
+                line-height: 1.6;
+            }
+            .job-link {
+                color: #667eea;
+                text-decoration: none;
+                font-weight: 600;
+                word-break: break-all;
+            }
+            .job-link:hover {
+                text-decoration: underline;
+            }
+            .back-btn {
+                display: inline-block;
+                background: #667eea;
+                color: white;
+                padding: 10px 20px;
+                border-radius: 6px;
+                text-decoration: none;
+                font-weight: 600;
+                margin-bottom: 20px;
+                transition: all 0.3s;
+            }
+            .back-btn:hover {
+                background: #764ba2;
+                transform: translateX(-3px);
+            }
+            .footer {
+                background: #f8f9fa;
+                padding: 20px;
+                text-align: center;
+                color: #666;
+                border-top: 1px solid #e0e0e0;
+            }
+            .skills-badge {
+                display: inline-block;
+                background: #e3f2fd;
+                color: #667eea;
+                padding: 4px 10px;
+                border-radius: 15px;
+                font-size: 0.8em;
+                margin-right: 5px;
+                margin-bottom: 5px;
+            }
+            .no-jobs {
+                text-align: center;
+                padding: 40px 20px;
+                color: #999;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <a href="job_search_form.html" class="back-btn">← New Search</a>
+                <h1>🔥 Job Search Results 🔥</h1>
+                <p>& "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py" | & "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py"</p>
+                <div class="search-info">
+                    <h3>📋 Search Criteria:</h3>
+                    <div class="info-row"><strong>Role:</strong> & "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py"</div>
+                    <div class="info-row"><strong>Location:</strong> & "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py"</div>
+                </div>
+                <div style="margin-top: 15px;"><strong>🎯 Matched Skills:</strong><br><span class="skills-badge">python</span><span class="skills-badge">java</span><span class="skills-badge">javascript</span><span class="skills-badge">sql</span><span class="skills-badge">html</span></div>
+                <div class="job-count">Total Results: 5</div>
+            </div>
+            <div class="jobs-container">
+    <div class="job-card"><div class="job-text">🔍 Search on Google: https://www.google.com/search?q=& "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py"+jobs+in+& "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py"</div></div><div class="job-card"><div class="job-text">🔗 LinkedIn: & "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py" in & "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py" - https://www.linkedin.com/jobs/search/?keywords=& "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py"&location=& "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py"</div></div><div class="job-card"><div class="job-text">💼 Indeed: & "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py" in & "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py" - https://in.indeed.com/jobs?q=& "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py"&l=& "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py"</div></div><div class="job-card"><div class="job-text">💼 Naukri: & "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py" in & "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py" - https://www.naukri.com/jobs-in-&-"c:/users/sriram/onedrive/desktop/job-automation/.venv/scripts/python.exe"-"c:/users/sriram/onedrive/desktop/job-automation/job_bot.py"-& "c:/users/sriram/onedrive/desktop/job automation/.venv/scripts/python.exe" "c:/users/sriram/onedrive/desktop/job automation/job_bot.py"</div></div><div class="job-card"><div class="job-text">👹 Monster: & "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py" in & "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py" - https://www.monsterindia.com/search/&%20"c:/users/sriram/onedrive/desktop/job%20automation/.venv/scripts/python.exe"%20"c:/users/sriram/onedrive/desktop/job%20automation/job_bot.py"?cy=& "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/.venv/Scripts/python.exe" "c:/Users/SRIRAM/OneDrive/Desktop/Job Automation/Job_bot.py"</div></div>
+            </div>
+            <div class="footer">
+                <p>✨ Results from LinkedIn, Indeed, Naukri, Google Jobs, and Monster India</p>
+                <p style="margin-top: 10px; font-size: 0.9em;">Click on links to apply directly on job portals</p>
+            </div>
+        </div>
+    </body>
+    </html>
+    
