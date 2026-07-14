@@ -379,7 +379,8 @@ def get_search_form_html():
     <script>
         const JOB_ROLES = [
             // Tech & IT Roles
-            "Data Analyst","Software Engineer","Python Developer","Java Developer",
+            "Data Analyst","Software Engineer","junior Python Developer","Python Developer","AI/ML Engineer",
+            "Junior Data Analyst","Junior Data Engineer","Junior Data Scientist","Java Developer",
             "Frontend Developer","Backend Developer","Full Stack Developer","DevOps Engineer",
             "Machine Learning Engineer","Data Scientist","Business Analyst","Product Manager",
             "UI/UX Designer","Database Administrator","System Administrator","QA Engineer",
