@@ -85,8 +85,13 @@ EXP_MAP = {
 def fetch_jobs_general(job_title, location, experience="any"):
     """Build direct search URLs for major job portals."""
     from urllib.parse import quote_plus
+    import re
     t = quote_plus(job_title)
     l = quote_plus(location)
+    
+    # Create clean slugs for URLs that require hyphen-separated paths
+    job_slug = re.sub(r'[^a-z0-9]+', '-', job_title.lower()).strip('-')
+    loc_slug = re.sub(r'[^a-z0-9]+', '-', location.lower()).strip('-')
 
     label, li_exp, indeed_exp, naukri_exp, _ = EXP_MAP.get(experience, EXP_MAP["any"])
 
@@ -123,7 +128,7 @@ def fetch_jobs_general(job_title, location, experience="any"):
             "source": "Naukri",
             "title": f"{job_title} — {location}",
             "company": "Naukri.com",
-            "link": f"https://www.naukri.com/{job_title.lower().replace(' ', '-')}-jobs-in-{location.lower().replace(' ', '-')}{naukri_exp_param}",
+            "link": f"https://www.naukri.com/{job_slug}-jobs-in-{loc_slug}{naukri_exp_param}",
             "emoji": "\U0001f4bc"
         },
         {
@@ -144,8 +149,10 @@ def fetch_internshala_jobs(job_title, location, experience="any"):
     if experience in ("mid", "senior"):
         return jobs  # Internshala is a fresher portal, skip for senior roles
     try:
-        slug = f"{job_title.lower().replace(' ', '-')}-jobs-in-{location.lower().replace(' ', '-')}"
-        url = f"https://internshala.com/fresher-jobs/{slug}/"
+        import re
+        job_slug = re.sub(r'[^a-z0-9]+', '-', job_title.lower()).strip('-')
+        loc_slug = re.sub(r'[^a-z0-9]+', '-', location.lower()).strip('-')
+        url = f"https://internshala.com/fresher-jobs/{job_slug}-jobs-in-{loc_slug}/"
         headers = {"User-Agent": "Mozilla/5.0"}
         response = requests.get(url, headers=headers, timeout=8)
         soup = BeautifulSoup(response.text, "html.parser")
@@ -197,10 +204,12 @@ def fetch_linkedin_jobs(job_title, location):
 
 def fetch_naukri_jobs(job_title, location):
     """Scrape Naukri.com for jobs."""
-    from urllib.parse import quote_plus
+    import re
     jobs = []
     try:
-        url = f"https://www.naukri.com/{quote_plus(job_title.lower())}-jobs-in-{quote_plus(location.lower())}"
+        job_slug = re.sub(r'[^a-z0-9]+', '-', job_title.lower()).strip('-')
+        loc_slug = re.sub(r'[^a-z0-9]+', '-', location.lower()).strip('-')
+        url = f"https://www.naukri.com/{job_slug}-jobs-in-{loc_slug}"
         headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
         response = requests.get(url, headers=headers, timeout=8)
         soup = BeautifulSoup(response.text, "html.parser")

@@ -20,18 +20,18 @@ def get_search_form_html():
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --primary: #6c63ff;
-            --primary-dark: #574fd6;
-            --secondary: #a78bfa;
-            --accent: #f472b6;
-            --bg: #0f0c1a;
-            --surface: #1a1530;
-            --surface2: #221d3a;
-            --border: rgba(108, 99, 255, 0.25);
-            --text: #e2e0f0;
-            --text-muted: #8b85aa;
+            --primary: #e62429;
+            --primary-dark: #b31b20;
+            --secondary: #6cb4ee;
+            --accent: #0047b3;
+            --bg: #090c15;
+            --surface: #12182b;
+            --surface2: #1c2541;
+            --border: rgba(230, 36, 41, 0.25);
+            --text: #f0f4f8;
+            --text-muted: #8f9bb3;
             --radius: 14px;
-            --shadow: 0 8px 40px rgba(108, 99, 255, 0.18);
+            --shadow: 0 8px 40px rgba(230, 36, 41, 0.18);
         }
 
         body {
@@ -73,7 +73,7 @@ def get_search_form_html():
         .card {
             position: relative;
             width: 100%;
-            max-width: 560px;
+            max-width: 750px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 24px;
@@ -84,7 +84,7 @@ def get_search_form_html():
         @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
 
         .card-header {
-            background: linear-gradient(135deg, var(--primary) 0%, #a855f7 60%, var(--accent) 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, #c01e23 50%, var(--accent) 100%);
             padding: 44px 36px 36px;
             text-align: center;
             position: relative;
@@ -109,13 +109,7 @@ def get_search_form_html():
             font-size: 0.95rem;
             position: relative;
         }
-        .header-icon {
-            font-size: 2.8rem;
-            margin-bottom: 12px;
-            display: block;
-            animation: pulse 2s ease infinite;
-        }
-        @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
 
         .card-body {
             padding: 36px;
@@ -136,14 +130,7 @@ def get_search_form_html():
         .input-wrapper {
             position: relative;
         }
-        .input-icon {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 1.1rem;
-            pointer-events: none;
-        }
+
         input[type="text"], input[type="file"], select {
             width: 100%;
             background: var(--surface2);
@@ -152,7 +139,7 @@ def get_search_form_html():
             color: var(--text);
             font-family: 'Inter', sans-serif;
             font-size: 0.97rem;
-            padding: 13px 14px 13px 44px;
+            padding: 13px 14px;
             transition: border-color 0.25s, box-shadow 0.25s;
             outline: none;
         }
@@ -238,9 +225,9 @@ def get_search_form_html():
         .btn-search {
             width: 100%;
             padding: 15px;
-            background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%);
+            background: linear-gradient(135deg, #e63946 0%, #457b9d 100%);
             color: #fff;
-            border: none;
+            text-decoration: none;
             border-radius: var(--radius);
             font-family: 'Inter', sans-serif;
             font-size: 1rem;
@@ -316,16 +303,17 @@ def get_search_form_html():
 
     <div class="card">
         <div class="card-header">
-            <span class="header-icon">🚀</span>
-            <h1>Thedal</h1>
+            <h1 style="color: #f5a623; font-family: 'Times New Roman', serif; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; font-size: 2.5rem;">THEDAL</h1>
             <p>Free & Easy Job Search for Everyone</p>
+            <div style="margin-top: 15px; padding: 10px 15px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; font-size: 0.85rem; color: #f0f4f8; text-align: left; display: inline-block;">
+                ⏳ <i>Note: For first-time users, the website may take up to 50 seconds to wake up. Please wait for a few seconds!</i>
+            </div>
         </div>
 
         <form class="card-body" id="searchForm" action="/search" method="POST" enctype="multipart/form-data" onsubmit="return startSearch()">
             <div class="form-group">
                 <label for="jobtitle">Job Title / Role</label>
                 <div class="input-wrapper">
-                    <span class="input-icon">📌</span>
                     <input
                         type="text" id="jobtitle" name="jobtitle"
                         placeholder="e.g. Data Analyst, Software Engineer"
@@ -341,7 +329,6 @@ def get_search_form_html():
             <div class="form-group">
                 <label for="location">Location</label>
                 <div class="input-wrapper">
-                    <span class="input-icon">📍</span>
                     <input
                         type="text" id="location" name="location"
                         placeholder="e.g. Chennai, Bangalore, Remote"
@@ -357,7 +344,6 @@ def get_search_form_html():
             <div class="form-group">
                 <label for="experience">Experience Level</label>
                 <div class="input-wrapper select-wrapper">
-                    <span class="input-icon">🎯</span>
                     <select id="experience" name="experience">
                         <option value="any">Any Experience</option>
                         <option value="fresher">Fresher (0–1 year)</option>
@@ -392,13 +378,56 @@ def get_search_form_html():
 
     <script>
         const JOB_ROLES = [
+            // Tech & IT Roles
             "Data Analyst","Software Engineer","Python Developer","Java Developer",
             "Frontend Developer","Backend Developer","Full Stack Developer","DevOps Engineer",
             "Machine Learning Engineer","Data Scientist","Business Analyst","Product Manager",
             "UI/UX Designer","Database Administrator","System Administrator","QA Engineer",
             "Mobile Developer","Cloud Engineer","Security Engineer","Network Engineer",
             "React Developer","Angular Developer","Node.js Developer","Data Engineer",
-            "AI Engineer","Cybersecurity Analyst","ERP Consultant","SAP Consultant"
+            "AI Engineer","Cybersecurity Analyst","ERP Consultant","SAP Consultant",
+            "Site Reliability Engineer (SRE)", "Blockchain Developer", "Data Architect", 
+            "Embedded Systems Engineer", "Game Developer", "Automation Tester", 
+            "Information Security Analyst", "IT Manager", "Technical Support Engineer",
+            "Systems Analyst", "Big Data Engineer", "Scrum Master", "Salesforce Developer",
+
+            // Management & Operations
+            "Operations Manager", "Project Manager", "Business Operations Analyst", "General Manager", 
+            "Office Administrator", "Facility Manager", "Logistics Coordinator", "Supply Chain Analyst", 
+            "Procurement Specialist", "Inventory Manager", "Executive Assistant", "Store Manager",
+
+            // Marketing, Content & Creative
+            "Digital Marketer", "Social Media Manager", "Content Writer", "Copywriter", 
+            "SEO Specialist", "Brand Manager", "Public Relations Specialist", "Marketing Executive", 
+            "Graphic Designer", "Video Editor", "Event Planner", "UI/UX Researcher", "Creative Director", "Media Buyer",
+
+            // Sales & Business Development
+            "Business Development Executive", "Inside Sales Specialist", "Account Manager", "Sales Manager", 
+            "Retail Sales Associate", "Customer Success Manager", "Telecaller", "Real Estate Agent", "Sales Trainer", "Merchandiser",
+
+            // HR & Recruitment
+            "HR Recruiter", "Talent Acquisition Specialist", "HR Generalist", "HR Manager", 
+            "Technical Recruiter", "Training and Development Specialist", "Compensation and Benefits Analyst", "Employee Engagement Specialist",
+
+            // Finance, Banking & Accounting
+            "Accountant", "Chartered Accountant", "Financial Analyst", "Investment Banker", 
+            "Credit Analyst", "Loan Officer", "Bookkeeper", "Audit Associate", "Tax Consultant", "Insurance Agent",
+
+            // Customer Support & Operations
+            "Customer Care Executive", "BPO Associate", "Chat Support Executive", 
+            "Technical Support Executive", "Call Center Agent", "Guest Relations Executive", "Front Desk Officer",
+
+            // Education, Training & Healthcare
+            "School Teacher", "Online Tutor", "Academic Counselor", "Corporate Trainer", 
+            "Instructional Designer", "Content Reviewer", "Medical Scribe", "Hospital Administrator", "Clinical Research Coordinator",
+
+            // Legal, Compliance, Media & Writing
+            "Legal Advisor", "Corporate Lawyer", "Compliance Officer", "Contract Administrator", "Paralegal",
+            "Journalist", "News Reporter", "Translator", "Interpreter", "Proofreader", "Technical Writer", "Video Producer", "Podcast Host",
+
+            // Hospitality, Aviation, Logistics & Misc
+            "Hotel Manager", "Chef", "F&B Manager", "Travel Consultant", "Tour Guide", "Flight Attendant", "Ground Staff Executive",
+            "Delivery Partner", "Warehouse Supervisor", "Data Entry Operator", "Quality Controller", "Safety Officer"
         ];
 
         const LOCATIONS = [
@@ -489,16 +518,16 @@ def get_results_html():
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --primary: #6c63ff;
-            --primary-dark: #574fd6;
-            --secondary: #a78bfa;
-            --accent: #f472b6;
-            --bg: #0f0c1a;
-            --surface: #1a1530;
-            --surface2: #221d3a;
-            --border: rgba(108,99,255,0.22);
-            --text: #e2e0f0;
-            --text-muted: #8b85aa;
+            --primary: #e62429;
+            --primary-dark: #b31b20;
+            --secondary: #6cb4ee;
+            --accent: #0047b3;
+            --bg: #090c15;
+            --surface: #12182b;
+            --surface2: #1c2541;
+            --border: rgba(230, 36, 41, 0.25);
+            --text: #f0f4f8;
+            --text-muted: #8f9bb3;
             --radius: 14px;
         }
         body {
@@ -524,7 +553,7 @@ def get_results_html():
 
         /* Header */
         .hero {
-            background: linear-gradient(135deg, var(--primary) 0%, #a855f7 60%, var(--accent) 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, #c01e23 50%, var(--accent) 100%);
             border-radius: 22px;
             padding: 36px 36px 30px;
             margin-bottom: 28px;
